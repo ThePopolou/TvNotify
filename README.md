@@ -33,8 +33,9 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 | 📌&nbsp;**Status&nbsp;badges** | Small fixed badges such as *Garage open* that stay on screen until cleared, or expire on a timer. |
 | 📱&nbsp;**TV&nbsp;Notifications&nbsp;page** | Send from the Control4 app on iOS and Android: one tap for saved messages, or type your own. Works in light and dark mode. |
 | 🏠&nbsp;**Whole&#8209;home&nbsp;targeting** | One Controller for up to 12 TVs, with up to 6 subgroups such as *Upstairs* or *Kids' rooms*, and online status for each TV. |
-| ⚙️&nbsp;**Programming** | Send from any event: doorbell pressed, motion detected, alarm armed. Up to 20 saved profiles, each sent with one command. Events, variables, Conditionals and Loops for messages, badges and TV status. |
+| ⚙️&nbsp;**Programming** | Send from any event: doorbell pressed, motion detected, alarm armed. Up to 20 saved presets, each sent with one command. Events, variables, Conditionals and Loops for messages, badges and TV status. |
 | 🔄&nbsp;**Update&nbsp;check** | The drivers show when a newer release is available, in their Status and on the TV Notifications page. |
+| 🌡️&nbsp;**Live&nbsp;values** | Put the current value of any Control4 variable into a message, e.g. *Lounge is 21.5°C* or *Kitchen – TV is back online*. |
 
 
 ## 📸 Screenshots
@@ -45,8 +46,16 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 
 <p align="center">
   <b>Simple</b>: one-tap quick messages and a free-text box &nbsp;·&nbsp;
-  <b>Advanced</b>: pick TVs, message type, corner and duration, then save it as a profile
+  <b>Advanced</b>: pick TVs, message type, corner and duration, then save it as a preset
 </p>
+
+<p align="center"><i>What it looks like on the TV (illustrations):</i></p>
+
+| | |
+|:---:|:---:|
+| <img src="docs/images/features/live_temperature.png" alt="Live values: The Master Bedroom is 23°C (illustration)" width="400"> | <img src="docs/images/features/tv_online.png" alt="Member Online: The Kitchen TV is now online (illustration)" width="400"> |
+| <img src="docs/images/features/oven_timer.png" alt="Sent by another driver: Oven timer, 5 minutes left (illustration)" width="400"> | <img src="docs/images/features/alarm_zone.png" alt="Security alert with the zone name (illustration)" width="400"> |
+| <img src="docs/images/features/water_leak.png" alt="Ready-made Water Leak alert (illustration)" width="400"> | <img src="docs/images/features/badge_garage.png" alt="Garage open badge (illustration)" width="400"> |
 
 ## 🧩 How it works
 
@@ -63,7 +72,7 @@ flowchart LR
 | Driver | File | Role |
 |---|---|---|
 | **TvNotify for Android TV** (room driver) | `tvnotify_android_tv.c4z` | One per TV. Talks to TvOverlay on the TV endpoint over its REST API (port 5001). Can be used on its own. |
-| **TvNotify Controller** | `tvnotify_controller.c4z` | Sends to several room drivers at once, holds the profiles, and provides the *TV Notifications* button in the Control4 app. |
+| **TvNotify Controller** | `tvnotify_controller.c4z` | Sends to several room drivers at once, holds the presets, and provides the *TV Notifications* button in the Control4 app. |
 
 ## 📦 Download
 
@@ -91,7 +100,7 @@ Download **`TvNotify_vX.Y.Z.zip`** from the latest **[release](../../releases/la
 
 1. Add **TvNotify Controller** to the project, in any room.
 2. In *Connections*, connect each **TV Member** binding to a room driver, then set **Number of TV Members**.
-3. *Optional:* set up subgroups and profiles in its properties.
+3. *Optional:* set up subgroups and presets in its properties.
 4. Show the button in each room: *Room Properties → Navigator → Device Visibility*, tick **TvNotify Controller**, then refresh the Navigators.
 
 Full instructions, properties and commands are in each driver's **Documentation** tab in Composer.
@@ -100,9 +109,9 @@ Full instructions, properties and commands are in each driver's **Documentation*
 
 | Room driver commands | Controller commands |
 |---|---|
-| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON | Send Profile · Clear Profile Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings |
+| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings |
 | **Events:** Notification Sent · Request Failed · TV Online · TV Offline · Badge Shown · Badge Cleared · Badge Expired | **Events:** Member Online · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
-| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is | **Conditionals:** Last profile sent · Last badge profile · Online TVs · Online member · TVs · Badge on screen from |
+| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
 
 ## 💡 What can you do with this driver?
 
@@ -114,13 +123,15 @@ Full instructions, properties and commands are in each driver's **Documentation*
 ### <img src="docs/images/controller.png" width="20" height="20" alt=""> Controller (several TVs)
 
 - **Doorbell with camera, on every TV:** *When the doorbell is pressed* → **TvNotify Controller → Send Camera Notification** with the porch camera, to *All Members*.
-- **Washing machine finished:** *When the laundry power monitor drops below 5 W* → **Send Profile → "Washing done"** to *Upstairs TVs*.
-- **Bedtime reminder:** *Every weekday at 20:30* → **Send Profile → "Bedtime"** to the *Kids' rooms* subgroup only.
-- **Garage open badge:** *When the garage door opens* → **Send Profile → "Garage open"** (a badge). *When it closes* → **Clear Profile Badge → "Garage open"**.
-- **One tap from the Control4 app:** save "Dinner is ready" as a profile, then anyone can open **TV Notifications** in the Control4 app and tap it as a quick message to send it to every TV. No programming needed.
-- **App message plays a chime:** *When TvNotify Controller → Message Sent* and *last profile sent = 2* ("Dinner is ready") → play a dinner bell on the kitchen and lounge speakers.
+- **Washing machine finished:** *When the laundry power monitor drops below 5 W* → **Send Preset → "Washing done"** to *Upstairs TVs*.
+- **Bedtime reminder:** *Every weekday at 20:30* → **Send Preset → "Bedtime"** to the *Kids' rooms* subgroup only.
+- **Garage open badge:** *When the garage door opens* → **Send Preset → "Garage open"** (a badge). *When it closes* → **Clear Preset Badge → "Garage open"**.
+- **One tap from the Control4 app:** save "Dinner is ready" as a preset, then anyone can open **TV Notifications** in the Control4 app and tap it as a quick message to send it to every TV. No programming needed.
+- **App message plays a chime:** *When TvNotify Controller → Message Sent* and *last preset sent = 2* ("Dinner is ready") → play a dinner bell on the kitchen and lounge speakers.
+- **Outside temperature at breakfast:** *Every day at 07:30* → **Send Notification** to *Downstairs*: "Good morning – it's {VAR:Weather:TEMPERATURE_C}°C outside".
+- **TV back online:** *When TvNotify Controller → Member Online* → **Send Notification** to *All Members*: "{VAR:TvNotify Controller:LAST_CHANGED_MEMBER} is back online".
 
-Conditionals are also available on Composer's **Loops** tab, for example *While badge on screen from = Profile 4* → wait 10 minutes → send a reminder.
+Conditionals are also available on Composer's **Loops** tab, for example *While badge on screen from = Preset 4* → wait 10 minutes → send a reminder.
 
 ## ❓ FAQ
 
