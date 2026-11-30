@@ -181,6 +181,6 @@ TvNotify is free for non-commercial use under the [PolyForm Noncommercial Licens
 - **Independent dealers and integrators:** you have my permission to use TvNotify commercially. Just let me know you're using it.
 - **Larger dealers and companies:** please get in touch and ask before using it commercially.
 
-If you're not sure which applies to you, ask. You can start a discussion in the [Commercial use](../../discussions/categories/commercial-use) category, or email me via my [GitHub profile](https://github.com/ThePopolou).
+If you're not sure which applies to you, do please reach out and ask. You can start a discussion in the [Commercial use](../../discussions/categories/commercial-use) category, or email me via my [GitHub profile](https://github.com/ThePopolou).
 
 Finally, any and all contributions are welcome. By contributing, you agree that your contribution is released under the same licence. Donations are equally welcome if you find this project helpful.
