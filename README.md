@@ -6,7 +6,6 @@
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/ThePopolou/TvNotify?label=version&color=0288d1" alt="Latest version"></a>
   <img src="https://img.shields.io/badge/Control4%20OS-3.3%2B-455a64" alt="Control4 OS 3.3+">
   <img src="https://img.shields.io/badge/requires-TvOverlay-03a9f4" alt="Requires TvOverlay">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-c62828" alt="Licence: GPL-3.0"></a>
 </p>
 
 <p align="center">
@@ -31,22 +30,24 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 | 🔔&nbsp;**Notifications&nbsp;&amp;&nbsp;alerts** | Title, message, icon and colour, in any corner. 14 ready-made alert styles: doorbell, motion, water leak, package and more. |
 | 📷&nbsp;**Camera&nbsp;snapshots** | Show a still or live stream from any Control4 camera, including cameras on an NVR. The camera's own address and login are read automatically. Built-in formats for Hikvision, Dahua / Amcrest, Foscam, Reolink and Axis, plus your own. |
 | 📌&nbsp;**Status&nbsp;badges** | Small fixed badges such as *Garage open* that stay on screen until cleared, or expire on a timer. |
-| 📱&nbsp;**TV&nbsp;Notifications&nbsp;page** | Send from the Control4 app on iOS and Android: one tap for saved messages, or type your own. Works in light and dark mode. |
+| 📱&nbsp;**TV&nbsp;Notifications&nbsp;page** | Send from the Control4 app on iOS and Android: one tap for saved messages, or type your own. See what's on screen and where, and tap any TV to see its badges, clear them or mute it. Works in light and dark mode. |
+| 🔕&nbsp;**Per&#8209;TV&nbsp;mute** | Mute any TV for 30 min, 1 hr, 2 hrs, a custom time or until unmuted. Fire / Smoke, Water Leak and Security alerts still get through by default, and badges always show. |
 | 🏠&nbsp;**Whole&#8209;home&nbsp;targeting** | One Controller for up to 12 TVs, with up to 6 subgroups such as *Upstairs* or *Kids' rooms*, and online status for each TV. |
 | ⚙️&nbsp;**Programming** | Send from any event: doorbell pressed, motion detected, alarm armed. Up to 20 saved presets, each sent with one command. Events, variables, Conditionals and Loops for messages, badges and TV status. |
 | 🔄&nbsp;**Update&nbsp;check** | The drivers show when a newer release is available, in their Status and on the TV Notifications page. |
 | 🌡️&nbsp;**Live&nbsp;values** | Put the current value of any Control4 variable into a message, e.g. *Lounge is 21.5°C* or *Kitchen – TV is back online*. |
+| 🔌&nbsp;**Other&nbsp;drivers** | Your own Control4 drivers can send through TvNotify with `C4:SendToDevice`, using the same commands as Programming. |
 
 
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="docs/images/dark_phones.png" alt="TV Notifications page in the Control4 app: Simple and Advanced views" width="720">
+  <img src="docs/images/tvnotify_page.gif" alt="TV Notifications page in the Control4 app: the Simple view scrolling a long room list, and the Advanced view opening a TV's panel" 
 </p>
 
 <p align="center">
-  <b>Simple</b>: one-tap quick messages and a free-text box &nbsp;·&nbsp;
-  <b>Advanced</b>: pick TVs, message type, corner and duration, then save it as a preset
+  <b>Simple</b>: what's on screen and where, one-tap quick messages and a free-text box &nbsp;·&nbsp;
+  <b>Advanced</b>: tap a TV to see its badges, clear them or mute it; pick TVs and message type, then save it as a preset
 </p>
 
 <p align="center"><i>What it looks like on the TV (illustrations):</i></p>
@@ -109,9 +110,9 @@ Full instructions, properties and commands are in each driver's **Documentation*
 
 | Room driver commands | Controller commands |
 |---|---|
-| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings |
-| **Events:** Notification Sent · Request Failed · TV Online · TV Offline · Badge Shown · Badge Cleared · Badge Expired | **Events:** Member Online · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
-| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
+| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON · Mute · Unmute | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Mute · Unmute |
+| **Events:** Notification Sent · Request Failed · TV Online · TV Offline · Badge Shown · Badge Cleared · Badge Expired · TV Muted · TV Unmuted | **Events:** Member Online · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
+| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is · TV mute is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
 
 ## 💡 What can you do with this driver?
 
@@ -119,6 +120,7 @@ Full instructions, properties and commands are in each driver's **Documentation*
 
 - **Motion at the back door:** *When the garden motion sensor trips* → **Living Room → TvNotify → Send Camera Notification** with the garden camera, **Output → Stream**, for a live view of what set it off.
 - **Doorbell in the kitchen:** *When the doorbell is pressed* → **Kitchen → TvNotify → Send Alert**, **Alert Type → Doorbell**.
+- **Quiet bedroom at night:** *Every day at 22:00* → **Main Bedroom → TvNotify → Mute**, **Duration → Custom**, **Minutes → 540**. Smoke and water alarms still get through.
 
 ### <img src="docs/images/controller.png" width="20" height="20" alt=""> Controller (several TVs)
 
@@ -130,6 +132,10 @@ Full instructions, properties and commands are in each driver's **Documentation*
 - **App message plays a chime:** *When TvNotify Controller → Message Sent* and *last preset sent = 2* ("Dinner is ready") → play a dinner bell on the kitchen and lounge speakers.
 - **Outside temperature at breakfast:** *Every day at 07:30* → **Send Notification** to *Downstairs*: "Good morning – it's {VAR:Weather:TEMPERATURE_C}°C outside".
 - **TV back online:** *When TvNotify Controller → Member Online* → **Send Notification** to *All Members*: "{VAR:TvNotify Controller:LAST_CHANGED_MEMBER} is back online".
+
+**From your own driver:** a cooking timer in a kitchen appliance driver could call
+`C4:SendToDevice(controllerId, "SEND_ALERT", { ["Alert Type"] = "Reminder", Title = "Oven", Message = "5 minutes left" })`.
+Full details are in the Controller's **Documentation** tab.
 
 Conditionals are also available on Composer's **Loops** tab, for example *While badge on screen from = Preset 4* → wait 10 minutes → send a reminder.
 
@@ -167,4 +173,15 @@ Tick **TvNotify Controller** in the room's *Navigator → Device Visibility*, th
 
 ## 📄 Licence
 
-Copyright © 2026 popolou. TvNotify is free software, released under the **[GNU General Public License v3.0](LICENSE)**.
+Copyright © 2026 popolou.
+
+TvNotify is free for non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE). You're welcome to install it in your own system, change it and share it.
+
+**Commercial use**, such as installing TvNotify for paying clients as a Control4 dealer or integrator, is not about stopping its use, but about knowing who is using TvNotify professionally. I don't want a large integrator turning it into a paid service or product without asking me first.
+
+- **Independent dealers and integrators:** you have my permission to use TvNotify commercially. Just let me know you're using it.
+- **Larger dealers and companies:** please get in touch and ask before using it commercially.
+
+If you're not sure which applies to you, ask. You can start a discussion in the [Commercial use](../../discussions/categories/commercial-use) category, or email me via my [GitHub profile](https://github.com/ThePopolou).
+
+Finally, any and all contributions are welcome. By contributing, you agree that your contribution is released under the same licence. Donations are equally welcome if you find this project helpful.
