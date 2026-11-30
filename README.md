@@ -34,7 +34,6 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 | 🔕&nbsp;**Per&#8209;TV&nbsp;mute** | Mute any TV for 30 min, 1 hr, 2 hrs, a custom time or until unmuted. Fire / Smoke, Water Leak and Security alerts still get through by default, and badges always show. |
 | 🏠&nbsp;**Whole&#8209;home&nbsp;targeting** | One Controller for up to 12 TVs, with up to 6 subgroups such as *Upstairs* or *Kids' rooms*, and online status for each TV. |
 | ⚙️&nbsp;**Programming** | Send from any event: doorbell pressed, motion detected, alarm armed. Up to 20 saved presets, each sent with one command. Events, variables, Conditionals and Loops for messages, badges and TV status. |
-| 🔄&nbsp;**Update&nbsp;check** | The drivers show when a newer release is available, in their Status and on the TV Notifications page. |
 | 🌡️&nbsp;**Live&nbsp;values** | Put the current value of any Control4 variable into a message, e.g. *Lounge is 21.5°C* or *Kitchen – TV is back online*. |
 | 🔌&nbsp;**Other&nbsp;drivers** | Your own Control4 drivers can send through TvNotify with `C4:SendToDevice`, using the same commands as Programming. |
 
