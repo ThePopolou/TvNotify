@@ -111,8 +111,8 @@ Full instructions, properties and commands are in each driver's **Documentation*
 | Room driver commands | Controller commands |
 |---|---|
 | Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON · Mute · Unmute | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Mute · Unmute |
-| **Events:** Notification Sent · Request Failed · TV Online · TV Offline · Badge Shown · Badge Cleared · Badge Expired · TV Muted · TV Unmuted | **Events:** Member Online · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
-| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is · TV mute is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
+| **Events:** Notification Sent · Request Failed · TV Online · TV Standby · TV Offline · Badge Shown · Badge Cleared · Badge Expired · TV Muted · TV Unmuted | **Events:** Member Online · Member Standby · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
+| **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is · TV state · TV mute is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
 
 ## 💡 What can you do with this driver?
 
