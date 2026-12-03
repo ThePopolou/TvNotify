@@ -41,7 +41,7 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 ## 📸 Screenshots
 
 <p align="center">
-  <img src="docs/images/tvnotify_page.gif" alt="TV Notifications page in the Control4 app: the Simple view scrolling a long room list, and the Advanced view opening a TV's panel" 
+  <img src="docs/images/tvnotify_page.gif" alt="TV Notifications page in the Control4 app: the Simple view scrolling a long room list, and the Advanced view opening a TV's panel" width="720">
 </p>
 
 <p align="center">
@@ -56,6 +56,7 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 | <img src="docs/images/features/live_temperature.png" alt="Live values: The Master Bedroom is 23°C (illustration)" width="400"> | <img src="docs/images/features/tv_online.png" alt="Member Online: The Kitchen TV is now online (illustration)" width="400"> |
 | <img src="docs/images/features/oven_timer.png" alt="Sent by another driver: Oven timer, 5 minutes left (illustration)" width="400"> | <img src="docs/images/features/alarm_zone.png" alt="Security alert with the zone name (illustration)" width="400"> |
 | <img src="docs/images/features/water_leak.png" alt="Ready-made Water Leak alert (illustration)" width="400"> | <img src="docs/images/features/badge_garage.png" alt="Garage open badge (illustration)" width="400"> |
+| <img src="docs/images/features/camera_snapshot.png" alt="Camera snapshot: someone is at the Front Door (illustration)" width="400"> | <img src="docs/images/features/camera_stream.gif" alt="Live camera stream: a visitor walking past the Front Door camera (illustration)" width="400"> |
 
 ## 🧩 How it works
 
