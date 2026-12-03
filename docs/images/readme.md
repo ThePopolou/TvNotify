@@ -69,14 +69,14 @@ flowchart LR
   C --> R3["Room driver<br/>Bedroom"]
   K["Cameras / NVR"] -. snapshot .-> R1
   subgraph TVs["TV endpoints"]
-    T1(["📺 TvOverlay<br/>Android TV"])
-    T2(["📺 TvOverlay<br/>Android TV"])
-    T3(["📺 TvOverlay<br/>Android TV"])
+    T1["📺 TvOverlay<br/>Android TV"]
+    T2["📺 TvOverlay<br/>Android TV"]
+    T3["📺 TvOverlay<br/>Android TV"]
   end
   R1 --> T1
   R2 --> T2
   R3 --> T3
-  classDef tv fill:#0288d1,stroke:#01579b,color:#ffffff
+  classDef tv fill:#0288d1,stroke:#1b2329,stroke-width:4px,color:#ffffff
   class T1,T2,T3 tv
   style TVs fill:none,stroke:#0288d1,stroke-dasharray:4 3
 ```
