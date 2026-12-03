@@ -72,9 +72,9 @@ flowchart LR
     R3["Room driver<br/>Living Room"]
   end
   subgraph TVs["TV endpoints"]
-    T1["📺 TvOverlay<br/>Android TV"]
-    T2["📺 TvOverlay<br/>Android TV"]
-    T3["📺 TvOverlay<br/>Android TV"]
+    T1["📺 TvOverlay<br/>on Android TV"]
+    T2["📺 TvOverlay<br/>on Android TV"]
+    T3["📺 TvOverlay<br/>on Android TV"]
   end
   P --> C
   A --> C
