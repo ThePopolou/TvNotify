@@ -62,23 +62,23 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 
 ```mermaid
 flowchart LR
-  K["[CCTV Source]<br/>Cameras / NVR"]
   A["[Control4 app]<br/>TV Notifications page"]
   P["[Programming]<br/>doorbell · motion · alarms"]
+  K["[CCTV Source]<br/>Cameras / NVR"]
   C["TvNotify<br/>Controller"]
   subgraph RD[" "]
-    R1["Room driver<br/>Living Room"]
-    R2["Room driver<br/>Kitchen"]
-    R3["Room driver<br/>Bedroom"]
+    R1["Room driver<br/>Kitchen"]
+    R2["Room driver<br/>Bedroom"]
+    R3["Room driver<br/>Living Room"]
   end
   subgraph TVs["TV endpoints"]
     T1["📺 TvOverlay<br/>Android TV"]
     T2["📺 TvOverlay<br/>Android TV"]
     T3["📺 TvOverlay<br/>Android TV"]
   end
-  K -. snapshot .-> R1
-  A --> C
   P --> C
+  A --> C
+  K -. snapshot .-> R3
   C --> R1
   C --> R2
   C --> R3
