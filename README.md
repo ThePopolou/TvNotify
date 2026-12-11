@@ -32,7 +32,7 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 | 📌&nbsp;**Status&nbsp;badges** | Small fixed badges such as *Garage open* that stay on screen until cleared, or expire on a timer. |
 | 📱&nbsp;**TV&nbsp;Notifications&nbsp;page** | Send from the Control4 app on iOS and Android: one tap for saved messages, or type your own. See every popup and badge on screen and where, with a live countdown, and dismiss or clear it early. Tap any TV to see what's on it or mute it, and send anything again from History. Works in light and dark mode. |
 | 🔕&nbsp;**Per&#8209;TV&nbsp;mute** | Mute any TV for 30 min, 1 hr, 2 hrs, a custom time or until unmuted. Fire / Smoke, Water Leak and Security alerts still get through by default, and badges always show. |
-| 🏠&nbsp;**Whole&#8209;home&nbsp;targeting** | One Controller for up to 12 TVs, with up to 6 subgroups such as *Upstairs* or *Kids' rooms*, and online status for each TV. |
+| 🏠&nbsp;**Whole&#8209;home&nbsp;targeting** | One Controller for up to 12 TVs, with up to 6 subgroups such as *Upstairs* or *Kids' rooms*, and online status for each TV. It can add and connect the room drivers for your TVs in one step. |
 | ⚙️&nbsp;**Programming** | Send from any event: doorbell pressed, motion detected, alarm armed. Up to 20 saved presets, each sent with one command. Events, variables, Conditionals and Loops for messages, badges and TV status. |
 | 🌡️&nbsp;**Live&nbsp;values** | Put the current value of any Control4 variable into a message, e.g. *Lounge is 21.5°C* or *Kitchen – TV is back online*. |
 | 🔌&nbsp;**Other&nbsp;drivers** | Your own Control4 drivers can send through TvNotify with `C4:SendToDevice`, using the same commands as Programming. |
@@ -45,7 +45,7 @@ TvNotify is a pair of Control4 DriverWorks drivers for the [TvOverlay](https://g
 </p>
 
 <p align="center">
-  <b>Simple</b>: what's on screen and where, one-tap quick messages and a free-text box &nbsp;·&nbsp;
+  <b>Simple</b>: what's on screen and where, one-tap quick messages and a free-text box &nbsp;·&nbsp;<br>
   <b>Advanced</b>: tap a TV to see what's on it, dismiss or clear it, or mute it; On screen now and History to send again; pick TVs and message type, then save it as a preset
 </p>
 
@@ -95,7 +95,7 @@ flowchart LR
 | Driver | File | Role |
 |---|---|---|
 | **TvNotify for Android TV** (room driver) | `tvnotify_android_tv.c4z` | One per TV. Talks to TvOverlay on the TV endpoint over its REST API (port 5001). Can be used on its own. |
-| **TvNotify Controller** | `tvnotify_controller.c4z` | Sends to several room drivers at once, holds the presets, and provides the *TV Notifications* button in the Control4 app. |
+| **TvNotify Controller** | `tvnotify_controller.c4z` | Sends to several room drivers at once, holds the presets, provides the *TV Notifications* button in the Control4 app, and can add room drivers for you. |
 
 ## 📦 Download
 
@@ -122,7 +122,7 @@ Download **`TvNotify_vX.Y.Z.zip`** from the latest **[release](../../releases/la
 **2. Controller (optional, for several TVs)**
 
 1. Add **TvNotify Controller** to the project, in any room.
-2. In *Connections*, connect each **TV Member** binding to a room driver, then set **Number of TV Members**.
+2. Add the other room drivers: under *Add Room Drivers*, tick the TVs in **Select TVs** (including the first room driver's TV) and click **Set**. Each new room driver is placed in its TV's room, paired with that TV and connected to the Controller; the first one is connected too.
 3. *Optional:* set up subgroups and presets in its properties.
 4. Show the button in each room: *Room Properties → Navigator → Device Visibility*, tick **TvNotify Controller**, then refresh the Navigators.
 
@@ -132,7 +132,7 @@ Full instructions, properties and commands are in each driver's **Documentation*
 
 | Room driver commands | Controller commands |
 |---|---|
-| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON · Mute · Unmute · Dismiss Notification | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Mute · Unmute · Dismiss Notification |
+| Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Set Settings · Set MQTT · Send Raw JSON · Mute · Unmute · Dismiss Notification | Send Preset · Clear Preset Badge · Send Notification · Send Alert · Send Camera Notification · Send Fixed Notification · Remove Fixed Notification · Remove All Fixed Notifications · Set Overlay · Set Notification Settings · Send Raw JSON · Mute · Unmute · Dismiss Notification |
 | **Events:** Notification Sent · Request Failed · TV Online · TV Standby · TV Offline · Badge Shown · Badge Cleared · Badge Expired · TV Muted · TV Unmuted · Notification Dismissed | **Events:** Member Online · Member Standby · Member Offline · All Members Online · Not All Members Online · Message Sent · Badge Shown · Badge Cleared · Badge Expired |
 | **Conditionals:** Badges on screen · Badge on screen with ID · Last badge ID · TV is · TV state · TV mute is | **Conditionals:** Last preset sent · Last badge preset · Online TVs · Online member · TVs · Badge on screen from |
 
@@ -186,7 +186,7 @@ Run **Dump Camera Info** (Actions tab) for that camera. Its *CAMERA SETTINGS* an
 <details>
 <summary><b>Why does a dismissed popup show "– cleared"?</b></summary>
 
-TvOverlay has no way to remove a popup. *Dismiss Notification* replaces it with a short message that closes after a second. Change the text with **Dismiss Message** on the room driver. Only popups sent by TvNotify that are still showing can be dismissed.
+TvOverlay has no way to remove a popup. *Dismiss Notification* replaces it with a short message that closes after a second. Change the text with **Dismiss Message** on the room driver. Popups sent by TvNotify can be dismissed while they are still showing (see the room driver's *Dismissing notifications* for popups from other apps).
 
 This is not the case for badges. TvOverlay can remove a badge directly, so *Remove Fixed Notification*, *Clear Preset Badge* and **Clear** on the TV Notifications page remove it straight away, with no message.
 </details>
