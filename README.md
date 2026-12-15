@@ -197,11 +197,11 @@ This is not the case for badges. TvOverlay can remove a badge directly, so *Remo
 Tick **TvNotify Controller** in the room's *Navigator → Device Visibility*, then refresh the Navigators. The page only works inside the Control4 app, not in a desktop browser.
 </details>
 
-## 🙏 Credits
+## ☕ Support
 
-- [TvOverlay](https://github.com/gugutab/TvOverlay) by gugutab: the Android TV app that displays the notifications.
+If TvNotify is useful to you, you can support its development:
 
-> TvNotify is an independent project. It is not affiliated with or endorsed by Control4, Snap One or the TvOverlay author.
+<a href="https://buymeacoffee.com/popolou"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=&slug=popolou&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="40"></a>
 
 ## 📄 Licence
 
